@@ -23,7 +23,8 @@ class ControlledVocabularyRule(BaseRule):
         },
         "resource_type": {
             "dataset", "publication", "software", "image", "video",
-            "audio", "model", "workflow", "other"
+            "audio", "model", "workflow", "presentation", "poster", 
+            "lesson", "other"
         },
         "date_type": {
             "created", "published", "updated", "submitted", "accepted",
