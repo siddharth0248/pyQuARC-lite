@@ -70,6 +70,10 @@ def validate_zenodo_url(zenodo_url: str, profile: str = "zenodo_complete"):
     if license_id == 'cc-by-4.0':
         license_id = 'CC-BY-4.0'  # Convert to standard format
     
+    # Extract publication year from publication_date
+    publication_date = metadata.get('publication_date', '')
+    publication_year = publication_date.split('-')[0] if publication_date else ''
+    
     transformed_metadata = {
         'title': metadata.get('title', ''),
         'creators': [
@@ -86,6 +90,8 @@ def validate_zenodo_url(zenodo_url: str, profile: str = "zenodo_complete"):
         'language': metadata.get('language', 'en'),
         'resource_type': metadata.get('resource_type', {}).get('type', ''),
         'version': metadata.get('version', ''),
+        'publisher': metadata.get('publisher', 'Zenodo'),  # Default to Zenodo if not specified
+        'publication_year': publication_year,
         'identifiers': [
             {'type': 'doi', 'value': metadata['doi']}
         ] if 'doi' in metadata else [],
@@ -135,8 +141,9 @@ def validate_zenodo_url(zenodo_url: str, profile: str = "zenodo_complete"):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python validate_zenodo.py <zenodo_url>")
-        print("Example: python validate_zenodo.py https://zenodo.org/records/1234567")
+        print("Usage: python validate_zenodo.py <zenodo_url> [profile]")
+        print("Example: python validate_zenodo.py https://zenodo.org/records/1234567 datacite")
         sys.exit(1)
     
-    validate_zenodo_url(sys.argv[1])
+    profile = sys.argv[2] if len(sys.argv) > 2 else "zenodo_complete"
+    validate_zenodo_url(sys.argv[1], profile)

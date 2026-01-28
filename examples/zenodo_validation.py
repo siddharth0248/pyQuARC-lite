@@ -133,6 +133,13 @@ def transform_zenodo_metadata(zenodo_data: Dict[str, Any]) -> Dict[str, Any]:
     if grants:
         transformed['funding'] = grants
     
+    # Add DataCite-specific fields
+    publication_date = metadata.get('publication_date', '')
+    if publication_date:
+        transformed['publication_year'] = publication_date.split('-')[0]
+    
+    transformed['publisher'] = metadata.get('publisher', 'Zenodo')  # Default to Zenodo
+    
     return transformed
 
 
