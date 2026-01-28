@@ -68,6 +68,18 @@ def transform_zenodo_metadata(zenodo_data: Dict[str, Any]) -> Dict[str, Any]:
     Returns:
         Transformed metadata for validation
     """
+    def _parse_keywords(keywords_list):
+        """Parse keywords that might be comma-separated strings."""
+        parsed_keywords = []
+        for item in keywords_list:
+            if isinstance(item, str):
+                # Split by comma and clean up whitespace
+                split_keywords = [kw.strip() for kw in item.split(',') if kw.strip()]
+                parsed_keywords.extend(split_keywords)
+            else:
+                parsed_keywords.append(item)
+        return parsed_keywords
+    
     metadata = zenodo_data.get('metadata', {})
     
     # Transform creators
@@ -102,7 +114,7 @@ def transform_zenodo_metadata(zenodo_data: Dict[str, Any]) -> Dict[str, Any]:
         'title': metadata.get('title', ''),
         'creators': creators,
         'description': metadata.get('description', ''),
-        'subjects': metadata.get('keywords', []),
+        'subjects': _parse_keywords(metadata.get('keywords', [])),
         'identifiers': identifiers,
         'dates': dates,
         'language': metadata.get('language', 'en'),

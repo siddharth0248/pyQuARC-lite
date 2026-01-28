@@ -19,7 +19,7 @@ class ControlledVocabularyRule(BaseRule):
         "license": {
             "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0",
             "CC-BY-NC-SA-4.0", "MIT", "Apache-2.0", "GPL-3.0",
-            "BSD-3-Clause", "proprietary", "other"
+            "BSD-3-Clause", "proprietary", "other", "cc-zero"
         },
         "resource_type": {
             "dataset", "publication", "software", "image", "video",

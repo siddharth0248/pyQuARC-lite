@@ -17,6 +17,18 @@ from pyquarc_lite import MetadataValidator
 def validate_zenodo_url(zenodo_url: str, profile: str = "zenodo_complete"):
     """Validate a Zenodo record from URL."""
     
+    def _parse_keywords(keywords_list):
+        """Parse keywords that might be comma-separated strings."""
+        parsed_keywords = []
+        for item in keywords_list:
+            if isinstance(item, str):
+                # Split by comma and clean up whitespace
+                split_keywords = [kw.strip() for kw in item.split(',') if kw.strip()]
+                parsed_keywords.extend(split_keywords)
+            else:
+                parsed_keywords.append(item)
+        return parsed_keywords
+    
     # Extract record ID
     patterns = [
         r'zenodo\.org/records?/(\d+)',
@@ -69,7 +81,7 @@ def validate_zenodo_url(zenodo_url: str, profile: str = "zenodo_complete"):
             for creator in metadata.get('creators', [])
         ],
         'description': metadata.get('description', ''),
-        'subjects': metadata.get('keywords', []) + metadata.get('subjects', []),  # Combine both
+        'subjects': _parse_keywords(metadata.get('keywords', [])) + metadata.get('subjects', []),  # Combine both
         'license': license_id,
         'language': metadata.get('language', 'en'),
         'resource_type': metadata.get('resource_type', {}).get('type', ''),
