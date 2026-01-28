@@ -1,0 +1,32 @@
+{
+  "profile_name": "datacite",
+  "description": "DataCite metadata validation",
+  "version": "1.0",
+  "metadata_schema": "datacite",
+  "rules": {
+    "required_fields": {
+      "enabled": true,
+      "severity": "ERROR",
+      "parameters": {
+        "fields": ["title", "creators", "publisher", "publication_year", "resource_type"]
+      }
+    },
+    "identifier_format": {
+      "enabled": true,
+      "severity": "ERROR",
+      "parameters": {
+        "types": ["doi"]
+      }
+    },
+    "controlled_vocabulary": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {}
+    },
+    "semantic_consistency": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {}
+    }
+  }
+}

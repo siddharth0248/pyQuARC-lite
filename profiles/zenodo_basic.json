@@ -1,0 +1,36 @@
+{
+  "profile_name": "zenodo_basic",
+  "description": "Basic validation for Zenodo submissions",
+  "version": "1.0",
+  "metadata_schema": "zenodo",
+  "rules": {
+    "required_fields": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {
+        "fields": ["title", "creators", "description"]
+      }
+    },
+    "identifier_format": {
+      "enabled": true,
+      "severity": "ADVISORY",
+      "parameters": {
+        "types": ["doi", "orcid"]
+      }
+    },
+    "controlled_vocabulary": {
+      "enabled": true,
+      "severity": "ADVISORY",
+      "parameters": {}
+    },
+    "descriptiveness": {
+      "enabled": true,
+      "severity": "ADVISORY",
+      "parameters": {
+        "min_description_length": 50,
+        "min_title_length": 10,
+        "min_keywords": 2
+      }
+    }
+  }
+}

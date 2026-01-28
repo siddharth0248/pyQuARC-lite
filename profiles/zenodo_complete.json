@@ -1,0 +1,41 @@
+{
+  "profile_name": "zenodo_complete",
+  "description": "Comprehensive validation for Zenodo submissions",
+  "version": "1.0",
+  "metadata_schema": "zenodo",
+  "rules": {
+    "required_fields": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {
+        "fields": ["title", "creators", "description", "subjects", "license"]
+      }
+    },
+    "identifier_format": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {
+        "types": ["doi", "orcid", "ror"]
+      }
+    },
+    "controlled_vocabulary": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {}
+    },
+    "semantic_consistency": {
+      "enabled": true,
+      "severity": "WARNING",
+      "parameters": {}
+    },
+    "descriptiveness": {
+      "enabled": true,
+      "severity": "ADVISORY",
+      "parameters": {
+        "min_description_length": 100,
+        "min_title_length": 15,
+        "min_keywords": 5
+      }
+    }
+  }
+}
